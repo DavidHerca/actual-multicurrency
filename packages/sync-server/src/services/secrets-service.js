@@ -15,6 +15,9 @@ export const SecretName = {
   pluggyai_clientId: 'pluggyai_clientId',
   pluggyai_clientSecret: 'pluggyai_clientSecret',
   pluggyai_itemIds: 'pluggyai_itemIds',
+  // Fork additions: local AI for transaction categorization.
+  ollama_endpoint: 'ollama_endpoint',
+  ollama_model: 'ollama_model',
 };
 
 class SecretsDb {

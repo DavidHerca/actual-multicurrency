@@ -54,6 +54,11 @@ export const schema = {
     tombstone: f('boolean'),
     schedule: f('id', { ref: 'schedules' }),
     raw_synced_data: f('string'),
+    // Multi-currency fields (optional): when the account's currency differs
+    // from the user's default currency, these record the captured rate (PPM)
+    // and the amount expressed in the default currency (minor units).
+    exchange_rate: f('integer'),
+    converted_amount: f('integer'),
     // subtransactions is a special field added if the table has the
     // `splits: grouped` option
   },
@@ -77,6 +82,9 @@ export const schema = {
     account_sync_source: f('string'),
     last_reconciled: f('string'),
     last_sync: f('string'),
+    // ISO 4217 currency code for the account's base currency. NULL means
+    // "use the user's default currency" for backwards compatibility.
+    currency: f('string'),
   },
   categories: {
     id: f('id'),
